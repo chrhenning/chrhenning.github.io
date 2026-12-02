@@ -192,6 +192,12 @@
   ],
   "talks": [
     {
+      "title": "Uncertainty in Machine Learning: What It Can and Cannot Tell Us",
+      "event": "Lecture, Advanced AI Topics seminar series, UM6P College of Computing",
+      "date": "2026-12-04",
+      "slides": "/assets/pdf/uncertainty_talk_um6p_2026.pdf"
+    },
+    {
       "title": "What Uncertainty in ML Can and Cannot Tell Us",
       "event": "Invited talk, Institute of Computer Research, University of Alicante",
       "date": "2026-10-23",
