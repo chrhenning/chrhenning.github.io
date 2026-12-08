@@ -33,13 +33,13 @@ toc:
   <p style="text-align: right; font-style: normal; font-size: 0.9rem; margin-top: 0.5em;">George E. P. Box <d-cite key="box1987empirical"></d-cite></p>
 </blockquote>
 
-Most of machine learning is based on probabilistic modelling, even if it does not always seem like it. So most models carry some uncertainty, whether we chose it or not, and in many decisions it pays to take that uncertainty into account, as the examples in this post show.
+Most of machine learning is based on probabilistic modelling, even if it does not always seem like it. So most models carry some uncertainty, whether we chose it or not. In many decisions, it pays to take that uncertainty into account.
 
-In my experience, uncertainty in machine learning is a confusing topic to get into, so I wrote this introduction to give an intuitive overview. It is not comprehensive, but it should give you a good enough mental model to choose assumptions that make your uncertainty estimates useful for decision making, even though, as Box put it, the model itself will always be wrong.<d-footnote>This post is based on a talk I gave at the University of Alicante. The <a href="/assets/pdf/uncertainty_talk_alicante_2026.pdf">slides</a> are online. For a more thorough introduction, see Chapters 2 and 3 of my PhD thesis <d-cite key="henning2022phdthesis"></d-cite>.</d-footnote>
+In my experience, uncertainty in machine learning is a confusing topic to get into, so I wrote this introduction to give an intuitive overview. It is not comprehensive, but it should give you a mental model for choosing model assumptions that make uncertainty useful for decisions, even if, as Box put it, the model itself is always wrong.<d-footnote>This post is based on a talk I gave at the University of Alicante. The <a href="/assets/pdf/uncertainty_talk_alicante_2026.pdf">slides</a> are online. For a more thorough introduction, see Chapters 2 and 3 of my PhD thesis <d-cite key="henning2022phdthesis"></d-cite>.</d-footnote>
 
 ## What Uncertainty Is
 
-Generally speaking, [uncertainty](https://en.wikipedia.org/wiki/Uncertainty) is incomplete knowledge, and probability is how we describe it: a distribution over the possible outcomes says how plausible each one is, given what we know.
+Generally speaking, [uncertainty](https://en.wikipedia.org/wiki/Uncertainty) is incomplete knowledge, and probability is how we describe it<d-footnote>This sounds innocent, but a lot of thought has gone into justifying this choice. Maybe I will write about it one day.</d-footnote>: a distribution over the possible outcomes says how plausible each one is, given what we know.
 
 It helps to separate two kinds of uncertainty:
 
@@ -76,7 +76,7 @@ A prediction is not a decision. When we decide, we often weigh the possible outc
 4. **We can ask for the right data.** [Active learning](<https://en.wikipedia.org/wiki/Active_learning_(machine_learning)>) and [Bayesian optimization](https://en.wikipedia.org/wiki/Bayesian_optimization) use uncertainty to ask for new data where it is most useful.
 5. **It feeds further computation.** [Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) and [Kalman filters](https://en.wikipedia.org/wiki/Kalman_filter) weigh each input by its uncertainty. A camera is precise in direction but poor in depth, a radar the opposite, and combining them gives an estimate better than either.
 
-All of these need the uncertainty to be useful. To see when it is, it makes sense to look at where it comes from.
+All of these need the uncertainty to be useful. To see when it is, we first look at where it comes from.
 
 ## Modelling Uncertainty
 
@@ -109,7 +109,7 @@ The ground truth $p^\*(y \mid x)$ is just one of many possible conditional distr
     <b>The truth is one point in a space of hypotheses.</b> Left: every point in the space is a conditional distribution $p(y \mid x)$, a full description of which steering angles are plausible at each lane position. A few are drawn as small images. The orange star is the truth $p^*(y \mid x)$. Right: the truth for the lane split, with samples from it, and below the distribution of lane positions $p(x)$.
 </div>
 
-That subset is the **model**, a family of hypotheses indexed by parameters $\theta$. A common choice for regression is a Gaussian whose mean is a neural network $f_\theta(x)$ and whose variance $\sigma^2$ is fixed:
+That subset is the **model**, a family of hypotheses indexed by parameters $\theta$.<d-footnote>I use parameters to keep the notation simple. Most of what follows also holds for nonparametric models such as Gaussian processes.</d-footnote> A common choice for regression is a Gaussian whose mean is a neural network $f_\theta(x)$ and whose variance $\sigma^2$ is fixed:
 
 $$
 p_\theta(y \mid x) = \mathcal{N}\big(y;\, f_\theta(x),\, \sigma^2\big).
@@ -162,7 +162,7 @@ where both expectations are over the true data distribution. The first term is t
 
 Back in the middle lane, the single peak has a dangerous consequence. The mean squared error is minimized by the average steering angle, and the average of left and right is straight ahead, into the divider. No choice of parameters avoids this, because every hypothesis in the model has a single peak. In an [earlier post](/blog/2025/when-mse-loss-leads-to-mis-steering/), I looked at this example in more detail, and we studied it in a paper on misspecification, the case where the truth lies outside the model <d-cite key="cervera2021uncertainty"></d-cite>.
 
-The fix is a model that contains the truth. For this example, a mixture of two Gaussians, whose weights, means and variances are all outputs of the network, is enough to contain the truth.
+The fix is a model that contains the truth. Here, a mixture of two Gaussians is enough, with the network predicting its weights, means and variances.<d-footnote>Driving is far more complex than this example suggests. Two peaks can stand for a choice, but also for what we cannot see. In fog, for instance, a single lane might seem to bend either left or right, and even infinite data would not resolve this. A good driver would slow down until they can see the road, which a model that only predicts the steering angle cannot express.</d-footnote>
 
 <div class="row mt-3 justify-content-center">
     <div class="col-md-10 col-sm-12 mt-3 mt-md-0">
@@ -184,7 +184,7 @@ Understanding the problem well enough to make this choice is the modeller's job.
     <b>A richer model contains the truth, but needs data.</b> With 20 training points, the mixture model (blue region) overfits and finds the wrong hypothesis. With 2,000 points, it comes close to the truth. Each mode fades where its weight, $\pi$ or $1 - \pi$, is small.
 </div>
 
-Since the mixture contains the truth, enough data brings it close, including in the middle lane. Only then is its spread the aleatoric uncertainty: with the given information, even a perfect model cannot say which lane a particular driver will take.<d-footnote>As with the coin flip, what counts as aleatoric depends on what the input contains. If $x$ were random noise, it would carry no information, and the best fit would ignore it and learn the distribution of steering angles independent of the input, $p(y)$. A rear camera image is more deceptive. Steering changes slowly (it is strongly <a href="https://en.wikipedia.org/wiki/Autocorrelation">autocorrelated</a>), so the view behind the car shows how the driver steered a moment ago, and repeating that is usually a good guess. The validation error decreases as expected during training, yet the model can never anticipate a turn, because the road ahead is not in the input. I discuss this gap between predicting and forecasting in an <a href="/blog/2026/good-predictor-not-good-forecaster/">earlier post</a>.</d-footnote>
+Since the mixture contains the truth, enough data brings it close, including in the middle lane. Only then does its spread reflect the aleatoric uncertainty: with the given information, even a perfect model cannot say which lane a particular driver will take.<d-footnote>As with the coin flip, what counts as aleatoric depends on what the input contains. If $x$ were random noise, it would carry no information, and the best fit would ignore it and learn the distribution of steering angles independent of the input, $p(y)$. A rear camera image is more deceptive. Steering changes slowly (it is strongly <a href="https://en.wikipedia.org/wiki/Autocorrelation">autocorrelated</a>), so the view behind the car shows how the driver steered a moment ago, and repeating that is usually a good guess. The validation error decreases as expected during training, yet the model can never anticipate a turn, because the road ahead is not in the input. I discuss this gap between predicting and forecasting in an <a href="/blog/2026/good-predictor-not-good-forecaster/">earlier post</a>.</d-footnote>
 
 <div class="row mt-3 justify-content-center">
     <div class="col-md-10 col-sm-12 mt-3 mt-md-0">
@@ -322,7 +322,7 @@ How faithful does the belief need to be? It depends on the decision.<d-footnote>
 
 ### Visual quality inspection
 
-Many factories use cameras to check every part that comes off the line. Mistakes are costly here, since a missed defect may reach a customer, lead to a recall or, in the worst case, put people at risk. To keep things simple, we consider a binary classifier in this section.<d-footnote>In practice, a yes or no is rarely enough. We may also want to know where the defect is, its outline, which component it affects and why the model flagged it.</d-footnote> It takes the camera image $x$ and outputs the probability $p(\text{defect} \mid x)$ that the part is defective. With stakes this high, should this probability not be faithful, or even come with a guarantee?
+Many factories use cameras to check every part that comes off the line. Mistakes are costly here, since a missed defect may reach a customer, lead to a recall or, in the worst case, put people at risk. To keep things simple, we consider a binary classifier in this section.<d-footnote>In practice, a yes or no is rarely enough. We may also want to know where the defect is, its outline, which component it affects and why the model flagged it.</d-footnote> It takes the camera image $x$ and outputs the probability $p(\text{defect} \mid x)$ that the part is defective. With stakes this high, does this probability have to be faithful, or even come with a guarantee?
 
 <div class="row mt-3 justify-content-center">
     <div class="col-md-6 col-sm-10 mt-3 mt-md-0">
@@ -378,7 +378,7 @@ So in this example, we need neither calibration nor a guarantee. Since $c_{FN}$ 
 
 ### Holding reserve for wind power
 
-Wind power depends on the weather, so a grid operator never knows exactly how much will arrive. To cover a shortfall, meaning less wind power than planned, the operator keeps backup power on standby, called the [reserve](https://en.wikipedia.org/wiki/Operating_reserve). Unlike inspecting parts, no person could forecast the shortfall by hand, so the model learns it from past data alone. It takes inputs $x$, such as the weather forecast and recent measurements, and outputs a distribution $p(\text{shortfall} \mid x)$ over the shortfall. If the shortfall exceeds the reserve, we have a shortage, and each missing unit costs $c_{\text{short}}$, and each unit of reserve that goes unused costs $c_{\text{idle}}$.<d-footnote>In practice, $c_{\text{short}}$ is much larger. A shortage must be covered within minutes, by fast and expensive plants, by buying power at short notice or, in the worst case, by cutting off customers. Idle reserve only costs what it takes to keep a plant ready. Unlike $c_{FN}$ in visual inspection, both costs can be roughly estimated, for instance from market prices, so for the sake of argument, we take them as known.</d-footnote>
+Wind power depends on the weather, so a grid operator never knows exactly how much will arrive. To cover a shortfall, meaning less wind power than planned, the operator keeps backup power on standby, called the [reserve](https://en.wikipedia.org/wiki/Operating_reserve). Unlike judging visual defects, forecasting the shortfall is not something a person could do by hand, so the model learns it from past data alone. It takes inputs $x$, such as the weather forecast and recent measurements, and outputs a distribution $p(\text{shortfall} \mid x)$ over the shortfall. If the shortfall exceeds the reserve, we have a shortage. Each missing unit then costs $c_{\text{short}}$, and each unit of reserve that goes unused costs $c_{\text{idle}}$.<d-footnote>In practice, $c_{\text{short}}$ is much larger. A shortage must be covered within minutes, by fast and expensive plants, by buying power at short notice or, in the worst case, by cutting off customers. Idle reserve only costs what it takes to keep a plant ready. Unlike $c_{FN}$ in visual inspection, both costs can be roughly estimated, for instance from market prices, so for the sake of argument, we take them as known.</d-footnote>
 
 The best reserve is the $\tau$-quantile of the predicted shortfall, with
 
@@ -397,7 +397,7 @@ The costs pick the quantile.<d-footnote>Why the $\tau$-quantile? Say we hold a r
     <b>The best reserve is a quantile of the predicted shortfall.</b> With the reserve at the $\tau$-quantile, a shortage happens with probability $1 - \tau$.
 </div>
 
-To see what this asks of the model, we again take a Gaussian model for simplicity. On most days, the forecast is roughly right, and the shortfall is small. But on rare days, the wind dies down unexpectedly, and the shortfall is large. So in the tail, the truth is not Gaussian. Since shortages are costly, $\tau$ is high, and the reserve sits far out in the tail of the predicted distribution, so the model has to get these rare, large shortfalls right.
+To see what this asks of the model, we again take a Gaussian for simplicity. On most days, the forecast is roughly right, and the shortfall is small. But on rare days, the wind dies down unexpectedly, and the shortfall is large. So in the tail, the truth is not Gaussian. Since shortages are costly, $\tau$ is high, and the reserve sits far out in the tail of the predicted distribution. So the model has to get these rare, large shortfalls right.
 
 <div class="row mt-3 justify-content-center">
     <div class="col-md-6 col-sm-10 mt-3 mt-md-0">
