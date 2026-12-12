@@ -29,7 +29,7 @@ I’m a **machine learning researcher and engineer**. I enjoy thinking deeply ab
 
 I completed my PhD at **ETH Zurich**, where I worked at the intersection of **continual learning**, **Bayesian deep learning**, and **computational neuroscience** — studying how neural systems learn adaptively and robustly over time, and how those principles might translate into machine learning systems.
 
-In 2022 I joined **Ethon**, a Zurich-based startup building AI for industrial applications, as its first employee. I started out as an engineer on its **computer vision product** for visual quality inspection. Over time I came to own the product, shaping the roadmap with the people who used it and carrying it from prototype to global deployment. I pushed for research to get its own space, apart from day-to-day product work, and then built and led that **R&D** team. We trained our transformer-based computer vision models in-house.
+In 2022 I joined **Ethon**, a Zurich-based startup building AI for industrial applications, as one of its first employees. I started out as an engineer on its **computer vision product** for visual quality inspection. Over time I came to own the product, shaping the roadmap with the people who used it and carrying it from prototype to global deployment. I pushed for research to get its own space, apart from day-to-day product work, and then built and led that **R&D** team. We trained our transformer-based computer vision models in-house.
 
 In 2026 I joined **AWS** in Zurich, where I help organizations turn AI into business value.
 

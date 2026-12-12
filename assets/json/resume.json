@@ -94,7 +94,7 @@
       "location": "Zurich, Switzerland",
       "startDate": "2022-03-01",
       "endDate": "2023-02-28",
-      "summary": "Joined as one of the first employees at Ethon, playing a pivotal role in the initial development of its computer vision product stack.",
+      "summary": "Joined Ethon as a founding engineer (one of the first two employees) and built the early computer vision product stack.",
       "highlights": [
         "Worked across backend, frontend, ML model development, DevOps, and QA",
         "Built and deployed early prototypes used in pilot deployments",
@@ -193,7 +193,7 @@
   "talks": [
     {
       "title": "Uncertainty in Machine Learning: What It Can and Cannot Tell Us",
-      "event": "Lecture, Advanced AI Topics seminar series, UM6P College of Computing",
+      "event": "Half-day seminar, Advanced AI Topics series, UM6P College of Computing",
       "date": "2026-12-04",
       "slides": "/assets/pdf/uncertainty_talk_um6p_2026.pdf"
     },
