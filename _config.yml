@@ -464,7 +464,7 @@ imagemagick:
     - ".jpeg"
     - ".png"
     - ".tiff"
-    - ".gif"
+    # No ".gif": the webp conversion breaks animated GIFs, so they are served as they are.
   output_formats:
     webp: "-auto-orient -quality 85"
 
