@@ -531,7 +531,7 @@ So, as with the optimizer's curse, a model can pass every check on its own predi
 
 Our ultimate goal is to capture aleatoric uncertainty, and calibration is just a practical means to that end. We have seen that calibration checks can fool us in many ways. They are indicators that something is off, but a passed check does not mean much without proper context. A check pools the outcomes of many inputs, so a model that ignores the input, like the fixed range, can pass it perfectly. And a model that is closer to the truth, like the heteroscedastic one, can fail it. We can climb the [ladder of groupings](#calibration-as-a-ladder-of-groupings) to make the check stricter, but a finer group holds less validation data, so the check also becomes noisier.
 
-Proper scores avoid the grouping altogether. They rank models by how far they are from the truth on every input, but since the noise is unknown, we never know how low a score can go. So calibration still helps as a diagnostic, because its target is known.
+Proper scores avoid the grouping altogether. They rank models by their average distance from the truth across inputs, but since the noise is unknown, we never know how low a score can go. So calibration still helps as a diagnostic, because its target is known.
 
 A good score only comes once the model has learned enough. Where a model's epistemic uncertainty is still high, we cannot expect its prediction to match the truth. Its uncertainty then tells us that it does not know yet, which is additional information to take into account when we decide.
 
