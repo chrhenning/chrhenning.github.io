@@ -3,7 +3,7 @@ layout: distill
 title: "Opinion: What the Hugging Face Incident Changed in How I See the Current State of AI"
 date: 2026-09-16 10:00:00
 description: "AI still lacks long-term memory, so we have not achieved AGI. Yet a swarm of agents with no memory of their own pursued a long-term goal together. Why that surprised me, why we have to be careful creating collectives, whether intended or not, and why the risk is so hard to quantify."
-tags: llm agi
+tags: llm agi safety
 categories: machine-learning
 giscus_comments: true
 related_posts: true

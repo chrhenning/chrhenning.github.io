@@ -3,7 +3,7 @@ layout: distill
 title: "Uncertainty Is Not Distribution-Free: Why Conformal Prediction Only Knows What Your Model Knows"
 date: 2026-09-25 10:00:00
 description: Conformal prediction guarantees coverage, but coverage can be exactly right and still uninformative, like accuracy on an imbalanced dataset. The sets only surface the uncertainty a model already has, so the real work is still in the model.
-tags: uncertainty statistics
+tags: uncertainty calibration statistics
 categories: machine-learning
 og_image: https://chrhenning.com/assets/img/posts/conformal-prediction/misfit.png
 giscus_comments: true

@@ -4,7 +4,7 @@ title: "Trust Is a Posterior: Why Good Work Can Only Be Appreciated Statisticall
 date: 2026-07-06 08:00:00
 description: A shipped feature reveals almost nothing about how well it was built, because from the outside the quality of engineering work is a credence good. Trust accumulated across many projects is the only statistically valid way to price it.
 og_image: https://chrhenning.com/assets/img/posts/trust-is-a-posterior/illustration.jpg
-tags: engineering technical-debt
+tags: engineering technical-debt bayesian
 categories: leadership
 giscus_comments: true
 related_posts: true
