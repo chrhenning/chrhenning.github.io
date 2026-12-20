@@ -1,12 +1,12 @@
 metadata:
-  last_updated: '2026-11-01'
+  last_updated: '2026-12-19'
 papers:
   u6QSFrsAAAAJ:2osOgNQ5qMEC:
-    citations: 653
+    citations: 666
     title: Continual learning with hypernetworks
     year: '2020'
   u6QSFrsAAAAJ:LkGwnXOMwfcC:
-    citations: 29
+    citations: 33
     title: Population-level coding of avoidance learning in medial prefrontal cortex
     year: '2024'
   u6QSFrsAAAAJ:Tyk-4Ss8FVUC:
@@ -34,7 +34,7 @@ papers:
     title: Continual learning in recurrent neural networks with hypernetworks
     year: '2020'
   u6QSFrsAAAAJ:d1gkVwhDpl0C:
-    citations: 51
+    citations: 53
     title: Estimating the information gap between textual and visual representations
     year: '2018'
   u6QSFrsAAAAJ:eQOLeE2rZwMC:
